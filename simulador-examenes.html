@@ -5,44 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulador de Exámenes</title>
 <style>
-  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#6366f1; --ok:#22c55e; --bad:#ef4444; --border:#334155; --dark:#0b1220; }
+  :root { --bg:#0f1a24; --card:#172633; --text:#dfe8f0; --muted:#8ea3b5; --accent:#6fa8dc; --accent-hover:#8bbde6; --ok:#5fb8a6; --bad:#e07a7a; --border:#2a3d4f; --dark:#0b141c; --on-accent:#0c1620; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #15283a 0%, var(--bg) 60%); color:var(--text); min-height:100vh; }
   main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { font-size: 1.6rem; margin: 0 0 4px; }
   h2, h3 { margin: 0; }
   .sub { color: var(--muted); margin: 0 0 24px; }
   .card { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
-  .btn { background: var(--accent); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-size:.95rem; cursor:pointer; }
-  .btn:hover { filter: brightness(1.1); }
-  .btn:disabled { opacity:.4; cursor:not-allowed; filter:none; }
+  .btn { background: var(--accent); color:var(--on-accent); font-weight:600; border:none; border-radius:10px; padding:10px 18px; font-size:.95rem; cursor:pointer; }
+  .btn { box-shadow: 0 2px 8px rgba(111,168,220,.25); transition: background .15s, transform .1s; }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost:hover { background: rgba(111,168,220,.12); border-color: var(--accent); }
+  .btn.danger { background: var(--bad); box-shadow: 0 2px 8px rgba(224,122,122,.25); }
+  .btn.danger:hover { background: #e99090; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
   .btn.ghost { background:transparent; border:1px solid var(--border); color:var(--text); }
   .btn.danger { background: var(--bad); }
   .drop { border:2px dashed var(--border); border-radius:14px; padding:40px 20px; text-align:center; cursor:pointer; transition: .2s; }
-  .drop.over { border-color: var(--accent); background: rgba(99,102,241,.08); }
+  .drop.over { border-color: var(--accent); background: rgba(111,168,220,.1); }
   .hidden { display:none !important; }
-  .error { background: rgba(239,68,68,.12); border:1px solid var(--bad); color:#fecaca; padding:12px; border-radius:10px; margin-top:12px; white-space: pre-wrap; font-size:.9rem; }
+  .error { background: rgba(224,122,122,.12); border:1px solid var(--bad); color:#f3c4c4; padding:12px; border-radius:10px; margin-top:12px; white-space: pre-wrap; font-size:.9rem; }
   pre { background:var(--dark); padding:12px; border-radius:10px; overflow:auto; font-size:.85rem; color:#cbd5e1; }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .header-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
   .timer { font-variant-numeric: tabular-nums; font-weight:600; padding:6px 12px; border-radius:8px; background:var(--dark); border:1px solid var(--border); }
   .progress { height:8px; background:var(--dark); border-radius:99px; overflow:hidden; margin: 12px 0 20px; }
-  .progress > div { height:100%; background: var(--accent); width:0; transition: width .2s; }
+  .progress > div { height:100%; background: linear-gradient(90deg, #4f7fb0, var(--accent)); width:0; transition: width .2s; }
   .q-text { font-size:1.1rem; line-height:1.5; margin:8px 0 16px; }
   .option { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; cursor:pointer; transition:.15s; }
   .option:hover { border-color: var(--accent); }
-  .option.selected { border-color: var(--accent); background: rgba(99,102,241,.15); }
+  .option.selected { border-color: var(--accent); background: rgba(111,168,220,.18); }
   .option input { accent-color: var(--accent); }
   .nav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; flex-wrap:wrap; }
   .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(44px,1fr)); gap:6px; margin-top:12px; }
   .dot { padding:8px 0; text-align:center; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:.85rem; }
-  .dot.answered { background: rgba(99,102,241,.35); }
+  .dot.answered { background: rgba(111,168,220,.35); }
   .dot.current { outline: 2px solid var(--accent); }
   .score { text-align:center; padding: 24px 0; }
   .score .big { font-size: 3.5rem; font-weight: 800; }
   .pass { color: var(--ok); } .fail { color: var(--bad); }
+  .card { box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  h1 { color: #bcd9f2; }
+  .option { background: rgba(255,255,255,.02); }
+  .option:hover { background: rgba(111,168,220,.08); }
+  .dot:hover { border-color: var(--accent); }
+  .timer { color: #9fd0f5; }
+  code { color: #a9c4da; }
   .review-item { border-left: 4px solid var(--border); padding: 12px 14px; margin-bottom: 12px; background:var(--dark); border-radius:8px; }
-  .review-item.ok { border-color: var(--ok); } .review-item.bad { border-color: var(--bad); }
+  .review-item.ok { border-color: var(--ok); background: rgba(95,184,166,.07); } .review-item.bad { border-color: var(--bad); background: rgba(224,122,122,.07); }
   .muted { color: var(--muted); font-size:.9rem; }
   label.check { display:flex; gap:8px; align-items:center; color: var(--muted); font-size:.9rem; cursor:pointer; }
   .p0 { margin:0; }
@@ -80,6 +92,7 @@
             <li><code>tiempoMinutos</code> (opcional): si lo pones, el examen tiene cronómetro.</li>
             <li><code>preguntas</code> (obligatorio): lista de objetos con:
               <code>pregunta</code>, <code>opciones</code> (mínimo 2 textos),
+              <code>tema</code> (opcional, para el desglose por temas),
               <code>correcta</code> (letra <code>"B"</code>, índice <code>1</code> con base 0, o el texto exacto de la opción)
               y <code>explicacion</code> (opcional).</li>
           </ul>
@@ -137,6 +150,7 @@
         <button class="btn ghost" id="btnNew">Cargar otro examen</button>
       </div>
     </div>
+    <div id="topics"></div>
     <h3 style="margin-bottom:12px">Revisión</h3>
     <div id="review"></div>
   </section>
@@ -151,17 +165,20 @@
     tiempoMinutos: 10,
     preguntas: [
       {
+        tema: "Java: POO",
         pregunta: "¿Cuál es la palabra clave para heredar una clase en Java?",
         opciones: ["implements", "extends", "inherits", "super"],
         correcta: "B",
         explicacion: "En Java se usa extends para heredar de una clase."
       },
       {
+        tema: "Spring",
         pregunta: "¿Qué anotación de Spring marca una clase como capa de servicio?",
         opciones: ["@Repository", "@Controller", "@Service", "@Entity"],
         correcta: 2
       },
       {
+        tema: "Java: String",
         pregunta: "¿Qué método de String compara contenido ignorando mayúsculas?",
         opciones: ["equals()", "equalsIgnoreCase()", "compareTo()", "matches()"],
         correcta: "equalsIgnoreCase()",
@@ -293,6 +310,7 @@
         pregunta: q.pregunta.trim(),
         opciones: shuffleO ? shuffle(opts) : opts,
         correcta: resolveCorrect(q),
+        tema: typeof q.tema === 'string' ? q.tema.trim() : '',
         explicacion: typeof q.explicacion === 'string' ? q.explicacion : ''
       };
     });
@@ -412,8 +430,74 @@
       (auto ? ' · Se acabó el tiempo' : '') +
       ` · Umbral: ${PASS * 100}%`;
 
+    renderTopics();
     renderReview();
     show('screen-result');
+  }
+
+  function renderTopics() {
+    const box = $('topics');
+    box.innerHTML = '';
+
+    // Agrupa aciertos y totales por tema (las preguntas sin tema no entran)
+    const stats = {};
+    exam.questions.forEach((q, i) => {
+      if (!q.tema) return;
+      if (!stats[q.tema]) stats[q.tema] = { total: 0, ok: 0 };
+      stats[q.tema].total++;
+      if (answers[i] === q.correcta) stats[q.tema].ok++;
+    });
+    const temas = Object.entries(stats);
+    if (!temas.length) return;
+
+    // Los temas con peor desempeño aparecen primero
+    temas.sort((a, b) => a[1].ok / a[1].total - b[1].ok / b[1].total);
+    const weak = temas.filter(([, s]) => s.ok / s.total < PASS).map(([t]) => t);
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const title = document.createElement('h3');
+    title.style.marginBottom = '8px';
+    title.textContent = 'Desempeño por tema';
+
+    const msg = document.createElement('p');
+    msg.className = 'muted p0';
+    msg.style.marginBottom = '16px';
+    msg.textContent = weak.length
+      ? `Te conviene repasar: ${weak.join(', ')}.`
+      : 'Vas bien en todos los temas.';
+
+    card.append(title, msg);
+
+    temas.forEach(([t, s]) => {
+      const pct = Math.round(s.ok / s.total * 100);
+      const row = document.createElement('div');
+      row.style.marginBottom = '14px';
+
+      const top = document.createElement('div');
+      top.className = 'row';
+      top.style.marginBottom = '6px';
+      const name = document.createElement('span');
+      name.textContent = t;
+      const val = document.createElement('span');
+      val.className = 'muted';
+      val.textContent = `${s.ok} de ${s.total} · ${pct}%`;
+      top.append(name, val);
+
+      const bar = document.createElement('div');
+      bar.className = 'progress';
+      bar.style.margin = '0';
+      const fill = document.createElement('div');
+      fill.style.width = pct + '%';
+      fill.style.background = pct >= PASS * 100 ? 'var(--ok)' : 'var(--bad)';
+      bar.appendChild(fill);
+
+      row.append(top, bar);
+      card.appendChild(row);
+    });
+
+    box.appendChild(card);
   }
 
   function renderReview() {

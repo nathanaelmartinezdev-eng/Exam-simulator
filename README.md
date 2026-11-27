@@ -12,6 +12,7 @@ No necesita servidor, instalación ni dependencias: basta con abrir `simulador-e
 - Cronómetro opcional. Al acabarse el tiempo, el examen se entrega solo.
 - Mezcla opcional del orden de las preguntas y de las opciones.
 - Resultados con porcentaje, calificación sobre 10, aprobado o no aprobado (umbral 60%) y revisión detallada con la respuesta correcta y la explicación.
+- Desglose por tema: si las preguntas incluyen el campo `tema`, el resultado muestra tu porcentaje en cada tema y destaca los que están por debajo del umbral.
 - Botón para repetir el examen y botón para descargar una plantilla de JSON.
 
 ## Uso
@@ -49,6 +50,7 @@ No necesita servidor, instalación ni dependencias: basta con abrir `simulador-e
 | `tiempoMinutos` | No | Duración del examen en minutos. Si no existe, el examen no tiene límite de tiempo. |
 | `preguntas` | Sí | Lista de preguntas. Debe tener al menos una. |
 | `preguntas[].pregunta` | Sí | Texto de la pregunta. |
+| `preguntas[].tema` | No | Tema de la pregunta (por ejemplo, `"Spring"`). Sirve para el desglose por temas. Las preguntas sin tema no entran en ese desglose. |
 | `preguntas[].opciones` | Sí | Lista de al menos 2 textos. |
 | `preguntas[].correcta` | Sí | Respuesta correcta. Acepta una letra (`"B"`), un índice desde 0 (`1`) o el texto exacto de la opción. |
 | `preguntas[].explicacion` | No | Texto que se muestra en la revisión después de entregar. |
