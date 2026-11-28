@@ -53,6 +53,9 @@
   .dot:hover { border-color: var(--accent); }
   .timer { color: #9fd0f5; }
   code { color: #a9c4da; }
+  .rich-txt { white-space: pre-wrap; line-height: 1.5; }
+  pre.code { background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 10px 0; overflow-x: auto; }
+  pre.code code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: .9rem; color: #c9dcec; white-space: pre; }
   .review-item { border-left: 4px solid var(--border); padding: 12px 14px; margin-bottom: 12px; background:var(--dark); border-radius:8px; }
   .review-item.ok { border-color: var(--ok); background: rgba(95,184,166,.07); } .review-item.bad { border-color: var(--bad); background: rgba(224,122,122,.07); }
   .muted { color: var(--muted); font-size:.9rem; }
@@ -60,6 +63,25 @@
   .p0 { margin:0; }
   code { background:var(--dark); padding:2px 6px; border-radius:6px; }
   ul.schema { color: var(--muted); font-size:.9rem; line-height:1.6; padding-left: 20px; margin: 8px 0 0; }
+  .print-only { display: none; }
+  @media print {
+    @page { margin: 16mm; }
+    body { background: #fff !important; color: #111 !important; }
+    main { max-width: none; padding: 0; }
+    .btn, .no-print { display: none !important; }
+    .print-only { display: block !important; color: #555; font-size: .9rem; margin-bottom: 12px; }
+    .card, .review-item { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+    .review-item.ok { border-color: #15803d !important; }
+    .review-item.bad { border-color: #b91c1c !important; }
+    .review-item { break-inside: avoid; }
+    .muted { color: #555 !important; }
+    h1, h3, strong, .score .big { color: #111 !important; }
+    .pass { color: #15803d !important; }
+    .fail { color: #b91c1c !important; }
+    pre.code { background: #f4f4f4 !important; border-color: #ccc !important; }
+    pre.code code { color: #111 !important; }
+    .progress { background: #e5e5e5 !important; }
+  }
 </style>
 </head>
 <body>
@@ -94,7 +116,7 @@
               <code>pregunta</code>, <code>opciones</code> (mínimo 2 textos),
               <code>tema</code> (opcional, para el desglose por temas),
               <code>correcta</code> (letra <code>"B"</code>, índice <code>1</code> con base 0, o el texto exacto de la opción)
-              y <code>explicacion</code> (opcional).</li>
+              y <code>explicacion</code> (opcional). Los textos pueden incluir bloques de código entre tres comillas invertidas.</li>
           </ul>
         </div>
         <button class="btn ghost" id="btnTemplate">Descargar plantilla</button>
@@ -120,7 +142,7 @@
 
     <div class="card">
       <div class="muted" id="qCounter"></div>
-      <p class="q-text" id="qText"></p>
+      <div class="q-text" id="qText"></div>
       <div id="options"></div>
       <div class="nav">
         <button class="btn ghost" id="prevBtn">← Anterior</button>
@@ -139,6 +161,7 @@
 
   <!-- PANTALLA 3: RESULTADOS -->
   <section id="screen-result" class="hidden">
+    <div class="print-only" id="printMeta"></div>
     <div class="card score">
       <div class="muted" id="resTitle"></div>
       <div class="big" id="scoreBig"></div>
@@ -146,6 +169,7 @@
       <p id="scoreTen" class="muted p0" style="font-size:1rem"></p>
       <p id="scoreDetail" class="muted"></p>
       <div class="row" style="justify-content:center;margin-top:16px">
+        <button class="btn" id="btnPdf">Descargar PDF</button>
         <button class="btn" id="btnRetry">Repetir examen</button>
         <button class="btn ghost" id="btnNew">Cargar otro examen</button>
       </div>
@@ -253,6 +277,28 @@
     return errors;
   }
 
+  // Muestra texto normal y bloques de código delimitados con ``` (cada bloque en su propio recuadro)
+  function renderRich(el, text) {
+    el.innerHTML = '';
+    String(text ?? '').split(/```[^\n`]*\n?([\s\S]*?)```/).forEach((part, idx) => {
+      if (idx % 2 === 1) {
+        const pre = document.createElement('pre');
+        pre.className = 'code';
+        const code = document.createElement('code');
+        code.textContent = part.replace(/\n+$/, '');
+        pre.appendChild(code);
+        el.appendChild(pre);
+      } else {
+        const clean = part.replace(/^\n+|\n+$/g, '');
+        if (!clean) return;
+        const div = document.createElement('div');
+        div.className = 'rich-txt';
+        div.textContent = clean;
+        el.appendChild(div);
+      }
+    });
+  }
+
   function letterText(q, idx) {
     const o = q.opciones.find(x => x.i === idx);
     return `${String.fromCharCode(65 + idx)}. ${o ? o.t : '—'}`;
@@ -355,7 +401,7 @@
     const answered = Object.keys(answers).length;
 
     $('qCounter').textContent = `Pregunta ${current + 1} de ${exam.questions.length}`;
-    $('qText').textContent = q.pregunta;
+    renderRich($('qText'), q.pregunta);
     $('answeredInfo').textContent = `Respondidas: ${answered} / ${exam.questions.length}`;
     $('progressBar').style.width = (answered / exam.questions.length * 100) + '%';
 
@@ -369,9 +415,15 @@
       input.type = 'radio';
       input.name = 'opt';
       input.checked = selected;
-      input.addEventListener('change', () => { answers[current] = o.i; render(); });
-      const span = document.createElement('span');
-      span.textContent = `${String.fromCharCode(65 + k)}. ${o.t}`;
+      input.addEventListener('change', () => {
+        answers[current] = o.i;
+        // Al responder la última pregunta pendiente, el examen se entrega solo
+        if (Object.keys(answers).length === exam.questions.length) return finish(false);
+        render();
+      });
+      const span = document.createElement('div');
+      span.style.cssText = 'flex:1;min-width:0';
+      renderRich(span, `${String.fromCharCode(65 + k)}. ${o.t}`);
       label.append(input, span);
       box.appendChild(label);
     });
@@ -429,6 +481,10 @@
       `${correct} de ${total} correctas · ${unanswered} sin responder` +
       (auto ? ' · Se acabó el tiempo' : '') +
       ` · Umbral: ${PASS * 100}%`;
+
+    const stamp = new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
+    $('printMeta').textContent = `Resultados de "${exam.title}" · ${stamp}`;
+    document.title = `Resultados - ${exam.title}`; // nombre sugerido del PDF
 
     renderTopics();
     renderReview();
@@ -510,35 +566,37 @@
       const item = document.createElement('div');
       item.className = 'review-item ' + (ok ? 'ok' : 'bad');
 
-      const title = document.createElement('p');
+      const title = document.createElement('div');
       title.style.cssText = 'margin:0 0 8px;font-weight:600';
-      title.textContent = `${i + 1}. ${q.pregunta}`;
+      renderRich(title, `${i + 1}. ${q.pregunta}`);
 
-      const yours = document.createElement('p');
+      const yours = document.createElement('div');
       yours.className = 'muted p0';
-      yours.textContent = `Tu respuesta: ${sel === undefined ? 'Sin responder' : letterText(q, sel)}`;
+      renderRich(yours, `Tu respuesta: ${sel === undefined ? 'Sin responder' : letterText(q, sel)}`);
       item.append(title, yours);
 
       if (!ok) {
-        const correct = document.createElement('p');
+        const correct = document.createElement('div');
         correct.className = 'muted p0';
         correct.style.marginTop = '4px';
-        correct.textContent = `Correcta: ${letterText(q, q.correcta)}`;
+        renderRich(correct, `Correcta: ${letterText(q, q.correcta)}`);
         item.appendChild(correct);
       }
       if (q.explicacion) {
-        const exp = document.createElement('p');
+        const exp = document.createElement('div');
         exp.className = 'muted p0';
         exp.style.marginTop = '6px';
-        exp.textContent = `💡 ${q.explicacion}`;
+        renderRich(exp, `💡 ${q.explicacion}`);
         item.appendChild(exp);
       }
       box.appendChild(item);
     });
   }
 
+  $('btnPdf').onclick = () => window.print();
   $('btnRetry').onclick = () => startExam();
   $('btnNew').onclick = () => {
+    document.title = 'Simulador de Exámenes';
     exam = null;
     lastData = null;
     $('loadError').classList.add('hidden');
