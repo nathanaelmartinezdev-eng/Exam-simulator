@@ -9,20 +9,18 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #15283a 0%, var(--bg) 60%); color:var(--text); min-height:100vh; }
   main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; color: #bcd9f2; }
   h2, h3 { margin: 0; }
   .sub { color: var(--muted); margin: 0 0 24px; }
-  .card { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
-  .btn { background: var(--accent); color:var(--on-accent); font-weight:600; border:none; border-radius:10px; padding:10px 18px; font-size:.95rem; cursor:pointer; }
-  .btn { box-shadow: 0 2px 8px rgba(111,168,220,.25); transition: background .15s, transform .1s; }
+  .card { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .btn { background: var(--accent); color:var(--on-accent); font-weight:600; border:none; border-radius:10px; padding:10px 18px; font-size:.95rem; cursor:pointer; box-shadow: 0 2px 8px rgba(111,168,220,.25); transition: background .15s, transform .1s; }
   .btn:hover { background: var(--accent-hover); }
   .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
+  .btn.ghost { background:transparent; border:1px solid var(--border); color:var(--text); box-shadow:none; }
   .btn.ghost:hover { background: rgba(111,168,220,.12); border-color: var(--accent); }
   .btn.danger { background: var(--bad); box-shadow: 0 2px 8px rgba(224,122,122,.25); }
   .btn.danger:hover { background: #e99090; }
-  .btn:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
-  .btn.ghost { background:transparent; border:1px solid var(--border); color:var(--text); }
-  .btn.danger { background: var(--bad); }
   .drop { border:2px dashed var(--border); border-radius:14px; padding:40px 20px; text-align:center; cursor:pointer; transition: .2s; }
   .drop.over { border-color: var(--accent); background: rgba(111,168,220,.1); }
   .hidden { display:none !important; }
@@ -30,38 +28,33 @@
   pre { background:var(--dark); padding:12px; border-radius:10px; overflow:auto; font-size:.85rem; color:#cbd5e1; }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .header-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
-  .timer { font-variant-numeric: tabular-nums; font-weight:600; padding:6px 12px; border-radius:8px; background:var(--dark); border:1px solid var(--border); }
+  .timer { font-variant-numeric: tabular-nums; font-weight:600; padding:6px 12px; border-radius:8px; background:var(--dark); border:1px solid var(--border); color:#9fd0f5; }
   .progress { height:8px; background:var(--dark); border-radius:99px; overflow:hidden; margin: 12px 0 20px; }
   .progress > div { height:100%; background: linear-gradient(90deg, #4f7fb0, var(--accent)); width:0; transition: width .2s; }
   .q-text { font-size:1.1rem; line-height:1.5; margin:8px 0 16px; }
-  .option { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; cursor:pointer; transition:.15s; }
-  .option:hover { border-color: var(--accent); }
+  .option { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; cursor:pointer; transition:.15s; background: rgba(255,255,255,.02); }
+  .option:hover { border-color: var(--accent); background: rgba(111,168,220,.08); }
   .option.selected { border-color: var(--accent); background: rgba(111,168,220,.18); }
   .option input { accent-color: var(--accent); }
   .nav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; flex-wrap:wrap; }
   .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(44px,1fr)); gap:6px; margin-top:12px; }
   .dot { padding:8px 0; text-align:center; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:.85rem; }
+  .dot:hover { border-color: var(--accent); }
   .dot.answered { background: rgba(111,168,220,.35); }
   .dot.current { outline: 2px solid var(--accent); }
   .score { text-align:center; padding: 24px 0; }
   .score .big { font-size: 3.5rem; font-weight: 800; }
   .pass { color: var(--ok); } .fail { color: var(--bad); }
-  .card { box-shadow: 0 4px 18px rgba(0,0,0,.25); }
-  h1 { color: #bcd9f2; }
-  .option { background: rgba(255,255,255,.02); }
-  .option:hover { background: rgba(111,168,220,.08); }
-  .dot:hover { border-color: var(--accent); }
-  .timer { color: #9fd0f5; }
-  code { color: #a9c4da; }
   .rich-txt { white-space: pre-wrap; line-height: 1.5; }
+  code { background:var(--dark); padding:2px 6px; border-radius:6px; color:#a9c4da; }
   pre.code { background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 10px 0; overflow-x: auto; }
-  pre.code code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: .9rem; color: #c9dcec; white-space: pre; }
+  pre.code code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: .9rem; color: #c9dcec; white-space: pre; background: none; padding: 0; }
   .review-item { border-left: 4px solid var(--border); padding: 12px 14px; margin-bottom: 12px; background:var(--dark); border-radius:8px; }
-  .review-item.ok { border-color: var(--ok); background: rgba(95,184,166,.07); } .review-item.bad { border-color: var(--bad); background: rgba(224,122,122,.07); }
+  .review-item.ok { border-color: var(--ok); background: rgba(95,184,166,.07); }
+  .review-item.bad { border-color: var(--bad); background: rgba(224,122,122,.07); }
   .muted { color: var(--muted); font-size:.9rem; }
   label.check { display:flex; gap:8px; align-items:center; color: var(--muted); font-size:.9rem; cursor:pointer; }
   .p0 { margin:0; }
-  code { background:var(--dark); padding:2px 6px; border-radius:6px; }
   ul.schema { color: var(--muted); font-size:.9rem; line-height:1.6; padding-left: 20px; margin: 8px 0 0; }
   .print-only { display: none; }
   @media print {
@@ -115,7 +108,8 @@
             <li><code>preguntas</code> (obligatorio): lista de objetos con:
               <code>pregunta</code>, <code>opciones</code> (mínimo 2 textos),
               <code>tema</code> (opcional, para el desglose por temas),
-              <code>correcta</code> (letra <code>"B"</code>, índice <code>1</code> con base 0, o el texto exacto de la opción)
+              <code>correcta</code> (letra <code>"B"</code>, índice <code>1</code> con base 0, o el texto exacto de la opción;
+              para "selecciona todas" usa una lista, como <code>["A", "C"]</code>)
               y <code>explicacion</code> (opcional). Los textos pueden incluir bloques de código entre tres comillas invertidas.</li>
           </ul>
         </div>
@@ -207,14 +201,22 @@
         opciones: ["equals()", "equalsIgnoreCase()", "compareTo()", "matches()"],
         correcta: "equalsIgnoreCase()",
         explicacion: "equals() distingue mayúsculas; equalsIgnoreCase() no."
+      },
+      {
+        tema: "Java: tipos",
+        pregunta: "Selecciona todos los tipos primitivos de Java:",
+        opciones: ["int", "String", "boolean", "double"],
+        correcta: ["A", "C", "D"],
+        explicacion: "int, boolean y double son primitivos; String es una clase."
       }
     ]
   };
 
   const $ = id => document.getElementById(id);
 
-  let exam = null;        // { title, questions: [{pregunta, opciones:[{t,i}], correcta, explicacion}] }
-  let answers = {};       // índice de pregunta -> índice ORIGINAL de la opción elegida
+  // exam = { title, questions: [{pregunta, opciones:[{t,i}], correcta:[índices], multi, tema, explicacion}] }
+  let exam = null;
+  let answers = {};       // índice de pregunta -> array de índices ORIGINALES elegidos
   let current = 0;
   let finished = false;
   let timerId = null;
@@ -237,9 +239,8 @@
     window.scrollTo(0, 0);
   }
 
-  // Devuelve el índice original de la respuesta correcta, o -1 si no es válida
-  function resolveCorrect(q) {
-    const c = q.correcta ?? q.respuesta;
+  // Convierte una respuesta (letra, índice o texto) en índice original, o -1 si no es válida
+  function resolveOne(q, c) {
     const n = q.opciones.length;
     if (typeof c === 'number' && Number.isInteger(c) && c >= 0 && c < n) return c;
     if (typeof c === 'string') {
@@ -251,6 +252,16 @@
       return q.opciones.findIndex(o => o.trim().toLowerCase() === s.toLowerCase());
     }
     return -1;
+  }
+
+  // Devuelve la lista de índices correctos (sin repetir, ordenada), o null si alguna no es válida
+  function resolveCorrect(q) {
+    const raw = q.correcta ?? q.respuesta;
+    const list = Array.isArray(raw) ? raw : [raw];
+    if (!list.length) return null;
+    const idxs = list.map(c => resolveOne(q, c));
+    if (idxs.some(i => i === -1)) return null;
+    return [...new Set(idxs)].sort((a, b) => a - b);
   }
 
   function validate(data) {
@@ -270,8 +281,8 @@
         errors.push(`${tag} "opciones" debe ser una lista de al menos 2 textos.`);
         return;
       }
-      if (resolveCorrect(q) === -1) {
-        errors.push(`${tag} "correcta" no es válida. Usa una letra ("B"), un índice numérico (0 = primera opción) o el texto exacto de la opción.`);
+      if (!resolveCorrect(q)) {
+        errors.push(`${tag} "correcta" no es válida. Usa una letra ("B"), un índice numérico (0 = primera opción), el texto exacto de la opción o una lista como ["A", "C"] para varias respuestas.`);
       }
     });
     return errors;
@@ -302,6 +313,26 @@
   function letterText(q, idx) {
     const o = q.opciones.find(x => x.i === idx);
     return `${String.fromCharCode(65 + idx)}. ${o ? o.t : '—'}`;
+  }
+
+  function lettersText(q, list) {
+    return [...list].sort((a, b) => a - b).map(x => letterText(q, x)).join(' · ');
+  }
+
+  // ---------- Estado de respuestas ----------
+  function isAnswered(i) {
+    return Array.isArray(answers[i]) && answers[i].length > 0;
+  }
+
+  function answeredCount() {
+    return exam.questions.reduce((n, _, i) => n + (isAnswered(i) ? 1 : 0), 0);
+  }
+
+  // Correcta solo si eligió exactamente las opciones correctas (sin crédito parcial)
+  function isCorrect(i) {
+    const q = exam.questions[i];
+    const sel = answers[i] || [];
+    return sel.length === q.correcta.length && q.correcta.every(c => sel.includes(c));
   }
 
   // ---------- Carga de archivo ----------
@@ -356,6 +387,7 @@
         pregunta: q.pregunta.trim(),
         opciones: shuffleO ? shuffle(opts) : opts,
         correcta: resolveCorrect(q),
+        multi: Array.isArray(q.correcta ?? q.respuesta), // lista = "selecciona todas"
         tema: typeof q.tema === 'string' ? q.tema.trim() : '',
         explicacion: typeof q.explicacion === 'string' ? q.explicacion : ''
       };
@@ -398,27 +430,35 @@
 
   function render() {
     const q = exam.questions[current];
-    const answered = Object.keys(answers).length;
+    const answered = answeredCount();
 
-    $('qCounter').textContent = `Pregunta ${current + 1} de ${exam.questions.length}`;
+    $('qCounter').textContent = `Pregunta ${current + 1} de ${exam.questions.length}` +
+      (q.multi ? ' · Selecciona todas las correctas' : '');
     renderRich($('qText'), q.pregunta);
     $('answeredInfo').textContent = `Respondidas: ${answered} / ${exam.questions.length}`;
     $('progressBar').style.width = (answered / exam.questions.length * 100) + '%';
 
     const box = $('options');
     box.innerHTML = '';
+    const chosen = answers[current] || [];
     q.opciones.forEach((o, k) => {
-      const selected = answers[current] === o.i;
+      const selected = chosen.includes(o.i);
       const label = document.createElement('label');
       label.className = 'option' + (selected ? ' selected' : '');
       const input = document.createElement('input');
-      input.type = 'radio';
+      input.type = q.multi ? 'checkbox' : 'radio';
       input.name = 'opt';
       input.checked = selected;
       input.addEventListener('change', () => {
-        answers[current] = o.i;
-        // Al responder la última pregunta pendiente, el examen se entrega solo
-        if (Object.keys(answers).length === exam.questions.length) return finish(false);
+        if (q.multi) {
+          // Casillas: se añade o quita la opción; no entrega solo
+          answers[current] = selected ? chosen.filter(x => x !== o.i) : [...chosen, o.i];
+          render();
+          return;
+        }
+        answers[current] = [o.i];
+        // Con opción única, al responder la última pregunta pendiente el examen se entrega solo
+        if (answeredCount() === exam.questions.length) return finish(false);
         render();
       });
       const span = document.createElement('div');
@@ -432,7 +472,7 @@
     grid.innerHTML = '';
     exam.questions.forEach((_, i) => {
       const b = document.createElement('button');
-      b.className = 'dot' + (i in answers ? ' answered' : '') + (i === current ? ' current' : '');
+      b.className = 'dot' + (isAnswered(i) ? ' answered' : '') + (i === current ? ' current' : '');
       b.textContent = i + 1;
       b.onclick = () => { current = i; render(); };
       grid.appendChild(b);
@@ -446,7 +486,7 @@
   $('nextBtn').onclick = () => { if (current < exam.questions.length - 1) { current++; render(); } };
 
   $('btnSubmit').onclick = () => {
-    const pending = exam.questions.length - Object.keys(answers).length;
+    const pending = exam.questions.length - answeredCount();
     if (pending > 0 && !confirm(`Tienes ${pending} pregunta(s) sin responder. ¿Entregar de todas formas?`)) return;
     finish(false);
   };
@@ -466,8 +506,8 @@
     clearInterval(timerId);
 
     const total = exam.questions.length;
-    const correct = exam.questions.filter((q, i) => answers[i] === q.correcta).length;
-    const unanswered = total - Object.keys(answers).length;
+    const correct = exam.questions.filter((_, i) => isCorrect(i)).length;
+    const unanswered = total - answeredCount();
     const ratio = correct / total;
     const passed = ratio >= PASS;
 
@@ -501,7 +541,7 @@
       if (!q.tema) return;
       if (!stats[q.tema]) stats[q.tema] = { total: 0, ok: 0 };
       stats[q.tema].total++;
-      if (answers[i] === q.correcta) stats[q.tema].ok++;
+      if (isCorrect(i)) stats[q.tema].ok++;
     });
     const temas = Object.entries(stats);
     if (!temas.length) return;
@@ -560,8 +600,8 @@
     const box = $('review');
     box.innerHTML = '';
     exam.questions.forEach((q, i) => {
-      const sel = answers[i];
-      const ok = sel === q.correcta;
+      const sel = answers[i] || [];
+      const ok = isCorrect(i);
 
       const item = document.createElement('div');
       item.className = 'review-item ' + (ok ? 'ok' : 'bad');
@@ -572,14 +612,14 @@
 
       const yours = document.createElement('div');
       yours.className = 'muted p0';
-      renderRich(yours, `Tu respuesta: ${sel === undefined ? 'Sin responder' : letterText(q, sel)}`);
+      renderRich(yours, `Tu respuesta: ${sel.length ? lettersText(q, sel) : 'Sin responder'}`);
       item.append(title, yours);
 
       if (!ok) {
         const correct = document.createElement('div');
         correct.className = 'muted p0';
         correct.style.marginTop = '4px';
-        renderRich(correct, `Correcta: ${letterText(q, q.correcta)}`);
+        renderRich(correct, `Correcta: ${lettersText(q, q.correcta)}`);
         item.appendChild(correct);
       }
       if (q.explicacion) {
